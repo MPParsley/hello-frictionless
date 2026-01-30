@@ -1,0 +1,33 @@
+name: Validate Data Package
+
+on:
+  push:
+    branches: ["*"]
+  pull_request:
+    branches: ["*"]
+
+jobs:
+  validate:
+    name: Validate Frictionless Data Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install frictionless
+        run: pip install frictionless
+
+      - name: Validate data package
+        run: frictionless validate datapackage.json
+
+      - name: Describe data package
+        run: frictionless describe datapackage.json
+
+      - name: Extract and display data
+        run: frictionless extract data/hello.csv

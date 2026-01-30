@@ -1,0 +1,51 @@
+{
+  "name": "hello-frictionless",
+  "title": "Hello World Frictionless Data Package",
+  "description": "A minimal Frictionless Data Package demonstrating the specification with a simple greetings dataset.",
+  "licenses": [
+    {
+      "name": "ODC-PDDL-1.0",
+      "path": "http://opendatacommons.org/licenses/pddl/",
+      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "hello",
+      "path": "data/hello.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "description": "Unique identifier for the greeting",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "greeting",
+            "type": "string",
+            "description": "The hello world greeting text",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "language",
+            "type": "string",
+            "description": "The language of the greeting",
+            "constraints": {
+              "required": true
+            }
+          }
+        ],
+        "primaryKey": "id"
+      }
+    }
+  ]
+}
